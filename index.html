@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ריקי אלתר — גלריית ציורים</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,400&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+:root{--bg:#f0efec;--card:#e8e7e3;--white:#fff;--text:#1c2b3a;--light:#4a5568;--muted:#8a9bb0;--line:#dddad3;}
+body{font-family:"Inter",sans-serif;background:var(--bg);color:var(--text);font-weight:300;}
+
+/* NAV */
+nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:10px 36px;background:var(--white);position:sticky;top:0;z-index:200;border-bottom:1px solid var(--line);}
+.nl{display:flex;align-items:center;}.nr{display:flex;align-items:center;justify-content:flex-end;gap:20px;}
+.logo{font-family:"Playfair Display",serif;font-size:42px;font-style:italic;font-weight:400;color:var(--text);text-decoration:none;white-space:nowrap;letter-spacing:0.06em;padding:0 56px;line-height:1.1;}
+.nav-links{display:flex;gap:28px;list-style:none;}
+.nav-links a{font-size:13px;color:var(--light);text-decoration:none;transition:color .2s;letter-spacing:0.02em;}
+.nav-links a:hover,.nav-links a.active{color:var(--text);}.nav-links a.active{text-decoration:underline;text-underline-offset:4px;}
+.ni{background:none;border:none;cursor:pointer;color:var(--text);}.ni svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.5;}
+
+/* HERO */
+.hero{position:relative;width:100%;height:92vh;overflow:hidden;background:#111;}
+.hero-img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(0.72) saturate(1.1);animation:hkb 20s ease-in-out infinite alternate;}
+@keyframes hkb{0%{transform:scale(1);}100%{transform:scale(1.06) translateX(-1%);}}
+.hero-ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:10;padding:0 20px;}
+
+/* Hero text box — subtle frosted glass */
+.hero-box{
+  background:rgba(255,255,255,0.10);
+  border:1px solid rgba(255,255,255,0.22);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  padding:42px 56px;
+  max-width:620px;
+  display:flex;flex-direction:column;align-items:center;gap:14px;
+}
+.h-sub{font-size:11px;color:rgba(255,255,255,.75);letter-spacing:.28em;text-transform:uppercase;}
+.h-title{font-family:"Playfair Display",serif;font-size:clamp(26px,3.5vw,50px);font-weight:400;color:#fff;line-height:1.22;text-shadow:0 2px 20px rgba(0,0,0,.4);}
+.h-title em{font-style:italic;}
+.h-divider{width:48px;height:1px;background:rgba(255,255,255,0.4);}
+.h-cta{display:flex;gap:14px;margin-top:4px;}
+.btn-l{padding:11px 28px;background:rgba(255,255,255,.92);color:var(--text);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;transition:background .2s,transform .2s;}
+.btn-l:hover{background:#fff;transform:translateY(-1px);}
+.btn-o{padding:11px 28px;border:1px solid rgba(255,255,255,.55);color:rgba(255,255,255,.92);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;transition:all .2s;}
+.btn-o:hover{border-color:#fff;color:#fff;background:rgba(255,255,255,.08);}
+.sh{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;z-index:10;animation:bounce 2.4s ease-in-out infinite;}
+.sh span{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.45);}
+.sh svg{stroke:rgba(255,255,255,.35);width:18px;height:18px;fill:none;}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0);}50%{transform:translateX(-50%) translateY(7px);}}
+
+/* GALLERY */
+.sec-hdr{text-align:center;padding:54px 36px 24px;}.sec-hdr h2{font-family:"Playfair Display",serif;font-size:24px;font-weight:400;}
+.fbar{display:flex;align-items:center;justify-content:flex-end;padding:13px 36px;border-bottom:1px solid var(--line);background:var(--white);}
+.fr{display:flex;align-items:center;gap:10px;}.fr span{font-size:13px;color:var(--light);}
+.gw{padding:26px 36px 70px;}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;}
+.card{cursor:pointer;background:var(--white);}
+.ci{background:#d4d2cc;height:260px;display:flex;align-items:center;justify-content:center;padding:28px 32px;overflow:hidden;position:relative;}
+.ci-inner{width:100%;height:100%;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;}
+.ci img{width:100%;height:100%;object-fit:contain;object-position:center;display:block;transition:transform .6s cubic-bezier(.25,.46,.45,.94);transform:scale(1);}
+.card:hover .ci img{transform:scale(1.06);}
+.is{position:absolute;bottom:8px;right:8px;background:rgba(255,255,255,.88);font-size:9px;letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;}
+.cinfo{padding:14px 16px 16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;}
+.cn{font-size:14px;font-weight:400;color:var(--text);font-family:"Playfair Display",serif;font-style:italic;}
+.cp{font-size:13px;color:var(--text);font-weight:400;}
+
+/* DIVIDERS */
+.div-art{position:relative;padding:70px 36px;text-align:center;background:var(--bg);overflow:hidden;}
+.div-art::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 40% at 20% 50%,rgba(180,160,210,0.18) 0%,transparent 70%),radial-gradient(ellipse 50% 35% at 80% 50%,rgba(160,200,220,0.16) 0%,transparent 70%);pointer-events:none;}
+.div-art-inner{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:14px;}
+.div-art-lines{display:flex;align-items:center;gap:20px;width:100%;max-width:480px;}
+.div-art-line{flex:1;height:1px;background:linear-gradient(to left,var(--muted),transparent);opacity:0.5;}
+.div-art-line.r{background:linear-gradient(to right,var(--muted),transparent);}
+.div-art-icon{font-family:"Playfair Display",serif;font-size:22px;font-style:italic;color:var(--muted);opacity:0.7;}
+.div-art-label{font-family:"Playfair Display",serif;font-size:16px;font-style:italic;color:var(--light);}
+.div-art-sub{font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:var(--muted);opacity:0.7;}
+
+/* GALLERY SHOW */
+.gallery-show{position:relative;height:72vh;overflow:hidden;background:#111;}
+.gs-header{position:absolute;top:0;left:0;right:0;z-index:20;padding:40px 0 0;text-align:center;background:linear-gradient(rgba(0,0,0,0.45) 0%,transparent 100%);pointer-events:none;}
+.gs-header h2{font-family:"Playfair Display",serif;font-size:clamp(22px,3vw,36px);font-weight:400;font-style:italic;color:#fff;text-shadow:0 2px 16px rgba(0,0,0,.4);}
+.gs-header p{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-top:10px;}
+.gs{position:absolute;inset:0;opacity:0;}
+.gs img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(0.72) saturate(1.12);}
+@keyframes cf{0%{opacity:0;}4%{opacity:1;}30%{opacity:1;}34%{opacity:0;}100%{opacity:0;}}
+@keyframes kb{0%{transform:scale(1);}50%{transform:scale(1.07);}100%{transform:scale(1);}}
+.gs:nth-child(1){animation:cf 30s 0s infinite;}
+.gs:nth-child(1) img{animation:kb 30s ease-in-out 0s infinite;}
+.gs:nth-child(2){animation:cf 30s 6s infinite;}
+.gs:nth-child(2) img{animation:kb 30s ease-in-out 6s infinite;}
+.gs:nth-child(3){animation:cf 30s 12s infinite;}
+.gs:nth-child(3) img{animation:kb 30s ease-in-out 12s infinite;}
+.gs:nth-child(4){animation:cf 30s 18s infinite;}
+.gs:nth-child(4) img{animation:kb 30s ease-in-out 18s infinite;}
+.gs:nth-child(5){animation:cf 30s 24s infinite;}
+.gs:nth-child(5) img{animation:kb 30s ease-in-out 24s infinite;}
+
+.gs-dots{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);display:flex;gap:9px;z-index:20;}
+.gs-dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.35);border:none;cursor:pointer;transition:background .3s,transform .3s;padding:0;}
+.gs-dot.on{background:rgba(255,255,255,.9);transform:scale(1.2);}
+
+/* DIVIDER FADE */
+.div-fade{position:relative;padding:72px 36px;text-align:center;overflow:hidden;background:var(--bg);}
+.div-fade::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 100% at 50% 0%,rgba(180,160,200,0.22) 0%,transparent 70%);pointer-events:none;}
+.div-fade::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(to right,transparent,rgba(160,140,180,0.35),rgba(180,160,140,0.35),transparent);}
+.div-fade-inner{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:16px;}
+.div-fade-title{font-family:"Playfair Display",serif;font-size:clamp(18px,2.5vw,26px);font-style:italic;font-weight:400;color:var(--text);opacity:0.75;}
+.div-fade-dots{display:flex;gap:10px;align-items:center;}
+.div-fade-dot{width:4px;height:4px;border-radius:50%;background:var(--muted);opacity:0.5;}
+.div-fade-dot.big{width:6px;height:6px;opacity:0.35;}
+.div-fade-sub{font-size:10px;letter-spacing:0.24em;text-transform:uppercase;color:var(--muted);opacity:0.6;}
+
+/* ABOUT — diagonal images */
+.about{display:grid;grid-template-columns:1fr 1fr;background:var(--white);min-height:480px;}
+.about-imgs-col{position:relative;overflow:hidden;background:var(--bg);}
+.about-img1{
+  position:absolute;
+  top:5%;left:5%;
+  width:70%;
+  aspect-ratio:4/3;
+  object-fit:cover;
+  box-shadow:0 12px 40px rgba(0,0,0,0.18);
+  z-index:2;
+}
+.about-img2{
+  position:absolute;
+  bottom:5%;right:5%;
+  width:70%;
+  aspect-ratio:4/3;
+  object-fit:cover;
+  box-shadow:0 12px 40px rgba(0,0,0,0.18);
+  z-index:1;
+}
+.ac{padding:40px 36px;display:flex;flex-direction:column;justify-content:center;gap:0;}
+.ac-frame{border:1px solid rgba(180,170,155,0.45);padding:28px 32px;display:flex;flex-direction:column;gap:14px;box-shadow:inset 0 0 0 4px rgba(220,215,205,0.18);}
+.ae{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);}
+.an{font-family:"Playfair Display",serif;font-size:32px;font-weight:400;line-height:1.1;}
+.an em{font-style:italic;font-size:16px;display:block;color:var(--light);font-weight:300;margin-top:4px;}
+.ad{width:40px;height:1px;background:var(--line);}
+.at{font-size:13px;line-height:1.75;color:var(--light);max-width:none;}
+.ap{display:flex;align-items:center;gap:14px;margin-top:4px;}
+.api{width:60px;height:60px;border-radius:50%;object-fit:cover;object-position:top center;border:2px solid var(--line);flex-shrink:0;}
+.apt{font-size:12px;color:var(--light);line-height:1.5;}.apn{font-family:"Playfair Display",serif;font-size:15px;font-style:italic;color:var(--text);}
+.ab{display:inline-block;margin-top:4px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--text);text-decoration:none;border-bottom:1px solid var(--text);padding-bottom:2px;width:fit-content;}.ab:hover{opacity:.6;}
+
+/* CONTACT */
+.contact{background:var(--white);padding:70px 36px;text-align:center;border-top:1px solid var(--line);}
+.contact h2{font-family:"Playfair Display",serif;font-size:28px;font-weight:400;margin-bottom:10px;}
+.contact p{font-size:15px;color:var(--light);margin-bottom:32px;line-height:1.7;}
+.contact-phone{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:"Playfair Display",serif;
+  font-size:28px;font-weight:400;font-style:italic;
+  color:var(--text);text-decoration:none;
+  border-bottom:1px solid var(--line);
+  padding-bottom:6px;
+  transition:color .2s;
+}
+.contact-phone:hover{color:var(--muted);}
+.phone-label{font-family:"Inter",sans-serif;font-size:11px;font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);display:block;margin-top:12px;}
+
+footer{padding:22px 36px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);background:var(--white);font-size:12px;color:var(--muted);}
+footer a{color:var(--muted);text-decoration:none;}footer a:hover{color:var(--text);}
+.fl2{display:flex;gap:20px;}
+
+.lb{display:none;position:fixed;inset:0;background:rgba(20,28,38,.95);z-index:999;align-items:center;justify-content:center;padding:40px;}
+.lb.open{display:flex;}.lbi{position:relative;max-width:84vw;max-height:90vh;}
+.lbi img{max-width:100%;max-height:86vh;object-fit:contain;display:block;box-shadow:0 24px 70px rgba(0,0,0,.55);}
+.lbx{position:absolute;top:-40px;right:0;background:none;border:none;color:rgba(255,255,255,.6);font-size:28px;cursor:pointer;line-height:1;}.lbx:hover{color:#fff;}
+.lbc{color:rgba(255,255,255,.4);font-size:12px;margin-top:10px;text-align:center;font-family:"Playfair Display",serif;font-style:italic;}
+.lbn{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.1);border:none;color:#fff;font-size:24px;cursor:pointer;padding:9px 13px;line-height:1;}.lbn:hover{background:rgba(255,255,255,.22);}
+.lbp{right:calc(100% + 10px);}.lbnt{left:calc(100% + 10px);}
+.rev{opacity:0;transform:translateY(20px);transition:opacity .65s,transform .65s;}.rev.on{opacity:1;transform:translateY(0);}
+
+@media(max-width:700px){
+  nav{padding:10px 18px;grid-template-columns:auto 1fr auto;}.logo{font-size:28px;padding:0 20px;}.nav-links{display:none;}
+  .ham{display:flex;align-items:center;}
+  .hero{height:70vh;}.hero-box{padding:28px 24px;max-width:95vw;}
+  .gallery-show{height:50vh;}
+  .sec-hdr{padding:36px 18px 18px;}
+  .fbar{padding:12px 18px;}
+  .gw,.contact{padding-left:18px;padding-right:18px;}
+  .grid{grid-template-columns:1fr 1fr;gap:4px;}.ci{height:170px;padding:0;}
+  .div-art{padding:48px 18px;}.div-fade{padding:48px 18px;}
+  .about{grid-template-columns:1fr;}
+  .about-imgs-col{height:260px;}
+  .about-img1{width:65%;top:6%;}.about-img2{width:65%;bottom:6%;}
+  .ac{padding:28px 18px;}
+  footer{padding:18px;flex-direction:column;gap:8px;text-align:center;}
+  /* Detail modal full-screen on mobile */
+  .dm-overlay{padding:0;align-items:flex-end;}
+  .dm-box{max-height:92vh;width:100%;border-radius:0;}
+  .dm-img{height:220px;}
+  .dm-body{padding:18px 18px 24px;}
+  /* Lightbox on mobile */
+  .lbi{max-width:98vw;}
+  .lbn{font-size:22px;padding:10px 15px;}
+  .lbp{right:auto;left:4px;top:auto;bottom:50%;transform:translateY(50%);}
+  .lbnt{left:auto;right:4px;top:auto;bottom:50%;transform:translateY(50%);}
+  /* Larger touch dots */
+  .gs-dot{width:10px;height:10px;}
+}
+
+/* DETAIL MODAL */
+.dm-overlay{display:none;position:fixed;inset:0;background:rgba(20,28,38,.82);z-index:998;align-items:center;justify-content:center;padding:16px;}
+.dm-overlay.open{display:flex;}
+.dm-box{background:#fff;max-width:540px;width:100%;max-height:90vh;overflow-y:auto;position:relative;}
+.dm-close{position:absolute;top:12px;left:12px;background:rgba(255,255,255,.9);border:none;font-size:20px;cursor:pointer;color:#8a9bb0;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:5;}
+.dm-img{background:#e8e7e3;height:300px;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:0;}
+.dm-img img{max-width:100%;max-height:100%;object-fit:contain;display:block;transform:scale(1.0);filter:drop-shadow(0 4px 18px rgba(0,0,0,.15));}
+.dm-body{padding:22px 26px 26px;}
+.dm-title{font-family:"Playfair Display",serif;font-size:22px;font-style:italic;margin-bottom:14px;color:#1c2b3a;}
+.dm-specs{display:flex;gap:16px;padding-bottom:14px;border-bottom:1px solid #dddad3;margin-bottom:14px;}
+.dm-spec{display:flex;flex-direction:column;gap:3px;}
+.dm-spec-label{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:#8a9bb0;}
+.dm-spec-val{font-size:15px;color:#1c2b3a;}
+.dm-desc{font-size:13.5px;line-height:1.8;color:#4a5568;margin-bottom:18px;}
+.dm-form-title{font-size:13px;color:#4a5568;margin-bottom:12px;}
+.dm-form{display:flex;flex-direction:column;gap:10px;}
+.dm-form input{border:1px solid #dddad3;padding:11px 13px;font-size:14px;color:#1c2b3a;outline:none;font-family:"Inter",sans-serif;}
+.dm-form input:focus{border-color:#1c2b3a;}
+.dm-form input::placeholder{color:#8a9bb0;}
+.dm-chk{display:flex;align-items:center;gap:9px;font-size:14px;color:#4a5568;cursor:pointer;}
+.dm-chk input{width:16px;height:16px;accent-color:#1c2b3a;}
+.dm-send{background:#1c2b3a;color:#fff;border:none;padding:13px;font-size:13px;cursor:pointer;width:100%;margin-top:4px;letter-spacing:.05em;}
+.dm-send:hover{background:#2d4159;}
+.dm-done{display:none;text-align:center;padding:20px 0 8px;}
+.dm-done p{font-family:"Playfair Display",serif;font-size:18px;font-style:italic;color:#1c2b3a;margin-bottom:6px;}
+.dm-done span{font-size:13px;color:#8a9bb0;}
+
+/* HAMBURGER BUTTON */
+.ham{display:none;background:none;border:none;cursor:pointer;padding:6px;color:var(--text);}
+.ham svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.5;}
+
+/* MOBILE MENU OVERLAY */
+.mob-menu{display:none;position:fixed;inset:0;background:rgba(240,239,236,0.97);z-index:500;flex-direction:column;align-items:center;justify-content:center;gap:0;}
+.mob-menu.open{display:flex;}
+.mob-close{position:absolute;top:16px;left:16px;background:none;border:none;cursor:pointer;font-size:32px;color:var(--text);line-height:1;padding:6px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;}
+.mob-nav-list{list-style:none;text-align:center;display:flex;flex-direction:column;gap:40px;}
+.mob-nav-list a{font-family:"Playfair Display",serif;font-size:32px;font-style:italic;color:var(--text);text-decoration:none;letter-spacing:0.02em;transition:opacity .2s;}
+.mob-nav-list a:active{opacity:0.6;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nl"></div>
+  <a href="#" class="logo">RiKiA</a>
+  <div class="nr">
+    <ul class="nav-links">
+      <li><a href="#gallery" class="active">עבודות</a></li>
+      <li><a href="#about">אודות</a></li>
+      <li><a href="#contact">צור קשר</a></li>
+    </ul>
+    <button class="ham" id="hamBtn" onclick="toggleMenu()" aria-label="תפריט">
+      <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+</nav>
+
+<div class="mob-menu" id="mobMenu">
+  <button class="mob-close" onclick="toggleMenu()">×</button>
+  <ul class="mob-nav-list">
+    <li><a href="#gallery" onclick="toggleMenu()">עבודות</a></li>
+    <li><a href="#about" onclick="toggleMenu()">אודות</a></li>
+    <li><a href="#contact" onclick="toggleMenu()">צור קשר</a></li>
+  </ul>
+</div>
+
+<section class="hero">
+  <img class="hero-img" id="heroImg" src="" alt="ריקי אלתר">
+  <div class="hero-ov">
+    <div class="hero-box">
+      <p class="h-sub">גלריה מקורית · ריקי אלתר</p>
+      <h1 class="h-title">ציורים שמדברים<br><em>ישירות אל הנשמה</em></h1>
+      <div class="h-divider"></div>
+      <div class="h-cta">
+        <a href="#gallery" class="btn-l">לגלריה</a>
+        <a href="#about" class="btn-o">אודות האמנית</a>
+      </div>
+    </div>
+  </div>
+  <div class="sh"><span>גלול</span><svg viewBox="0 0 24 24" stroke-width="1.5"><polyline points="6 9 12 15 18 9"/></svg></div>
+</section>
+
+<div class="sec-hdr rev" id="gallery"><h2>העבודות שלי</h2></div>
+
+<div class="fbar">
+  <div class="fr">
+    <span id="cl" style="color:var(--muted);">16 עבודות</span>
+  </div>
+</div>
+
+<section class="gw"><div class="grid" id="grid">
+  <div class="card rev" onclick="openDetail(0)"><div class="ci"><div class="ci-inner"><img id="g2" src="" alt="גלים"></div></div><div class="cinfo"><div class="cn">קריעת ים סוף</div></div></div>
+  <div class="card rev" onclick="openDetail(1)"><div class="ci"><div class="ci-inner"><img id="g3" src="" alt="הכותל"></div></div><div class="cinfo"><div class="cn">תפילה בכותל בזהב</div></div></div>
+  <div class="card rev" onclick="openDetail(2)"><div class="ci"><div class="ci-inner"><img id="g5" src="" alt="ירושלים"></div></div><div class="cinfo"><div class="cn">חנוכיית מגדל דוד</div></div></div>
+  <div class="card rev" onclick="openDetail(3)"><div class="ci"><div class="ci-inner"><img id="g6" src="" alt="ונציה"></div></div><div class="cinfo"><div class="cn">ונציה בלילה</div></div></div>
+  <div class="card rev" onclick="openDetail(4)"><div class="ci"><div class="ci-inner"><img id="g7" src="" alt="פרחים"></div></div><div class="cinfo"><div class="cn">פרחים צבעוניים</div></div></div>
+  <div class="card rev" onclick="openDetail(5)"><div class="ci"><div class="ci-inner"><img id="g8" src="" alt="אישה מדליקה נרות שבת"></div></div><div class="cinfo"><div class="cn">אישה מדליקה נרות שבת</div></div></div>
+  <div class="card rev" onclick="openDetail(6)"><div class="ci"><div class="ci-inner"><img id="g9" src="" alt="עיר משתקפת על המים"></div></div><div class="cinfo"><div class="cn">עיר משתקפת על המים</div></div></div>
+  <div class="card rev" onclick="openDetail(7)"><div class="ci"><div class="ci-inner"><img id="g10" src="" alt="ירושלים עתיקה"></div></div><div class="cinfo"><div class="cn">ירושלים על החומות</div></div></div>
+  <div class="card rev" onclick="openDetail(8)"><div class="ci" style="position:relative;"><div class="ci-inner"><img id="g11" src="" alt="in situ"></div><div class="is">in situ</div></div><div class="cinfo"><div class="cn">ציור בבית הלקוחה</div></div></div>
+  <div class="card rev" onclick="openDetail(9)"><div class="ci"><div class="ci-inner"><img id="g12" src="" alt="בית מקדש בזהב"></div></div><div class="cinfo"><div class="cn">בית מקדש בזהב</div></div></div>
+  <div class="card rev" onclick="openDetail(10)"><div class="ci"><div class="ci-inner"><img id="g13" src="" alt="מגדל דוד צבעוני שפכטל"></div></div><div class="cinfo"><div class="cn">מגדל דוד צבעוני שפכטל</div></div></div>
+  <div class="card rev" onclick="openDetail(11)"><div class="ci"><div class="ci-inner"><img id="g14" src="" alt="בית מקדש בזריחה"></div></div><div class="cinfo"><div class="cn">בית מקדש בזריחה</div></div></div>
+  <div class="card rev" onclick="openDetail(12)"><div class="ci"><div class="ci-inner"><img id="g15" src="" alt="פלמינגו באגם"></div></div><div class="cinfo"><div class="cn">פלמינגו באגם</div></div></div>
+  <div class="card rev" onclick="openDetail(13)"><div class="ci"><div class="ci-inner"><img id="g16" src="" alt="בתי ירושלים פסטלי"></div></div><div class="cinfo"><div class="cn">בתי ירושלים פסטלי</div></div></div>
+  <div class="card rev" onclick="openDetail(14)"><div class="ci"><div class="ci-inner"><img id="g17" src="" alt="אגם אבסטרקטי צבעוני"></div></div><div class="cinfo"><div class="cn">אגם אבסטרקטי צבעוני</div></div></div>
+  <div class="card rev" onclick="openDetail(15)"><div class="ci"><div class="ci-inner"><img id="g18" src="" alt="ניו יורק על המים"></div></div><div class="cinfo"><div class="cn">ניו יורק על המים</div></div></div>
+</div></section>
+
+<div class="div-art rev">
+  <div class="div-art-inner">
+    <div class="div-art-lines"><div class="div-art-line"></div><div class="div-art-icon">✦</div><div class="div-art-line r"></div></div>
+    <span class="div-art-label">מסע בין הציורים</span>
+    <span class="div-art-sub">ציורים מקוריים · שמן ואקריליק</span>
+  </div>
+</div>
+
+<section class="gallery-show">
+  <div class="gs-header"><h2>העבודות שלי</h2><p>שמן ואקריליק על בד · ציורים מקוריים</p></div>
+  <div class="gs"><img id="sl1" src="" alt=""></div>
+  <div class="gs"><img id="sl2" src="" alt=""></div>
+  <div class="gs"><img id="sl3" src="" alt=""></div>
+  <div class="gs"><img id="sl4" src="" alt=""></div>
+  <div class="gs"><img id="sl5" src="" alt=""></div>
+  <div class="gs-dots" id="gsDots"></div>
+</section>
+
+<div class="div-fade">
+  <div class="div-fade-inner">
+    <div class="div-fade-dots"><div class="div-fade-dot big"></div><div class="div-fade-dot"></div><div class="div-fade-dot big"></div><div class="div-fade-dot"></div><div class="div-fade-dot big"></div></div>
+    <span class="div-fade-title">הכירו את האמנית מאחורי הציורים</span>
+    <span class="div-fade-sub">יצירה · רגש · צבע</span>
+    <div class="div-fade-dots"><div class="div-fade-dot big"></div><div class="div-fade-dot"></div><div class="div-fade-dot big"></div><div class="div-fade-dot"></div><div class="div-fade-dot big"></div></div>
+  </div>
+</div>
+
+<section class="about" id="about">
+  <div class="about-imgs-col">
+    <img class="about-img1" id="ab1" src="" alt="ציור 1">
+    <img class="about-img2" id="ab2" src="" alt="ציור 2">
+  </div>
+  <div class="ac rev">
+    <div class="ac-frame">
+        <p class="ae">הכירו את האמנית</p>
+    <h2 class="an">ריקי אלתר<em>ציירת ואמנית</em></h2>
+    <div class="ad"></div>
+    <p class="at">ריקי אלתר היא אמנית ציורי שמן היוצרת מתוך חיבור עמוק לזיכרון, למקום ולרגש. ילדותה בירושלים, באזור ממילא, הייתה ספוגה ביופי ובתרבות — שעות של שיטוט בסמטאות ובין גלריות, התבוננות בצבעים, בצורות ובסיפורים שנרקמו על גבי קנבס. חוויות אלו נטבעו בה והפכו ליסודות השפה האמנותית שלה.</p>
+    <p class="at">למרות שלמדה עיצוב פנים, ליבה הוביל אותה אל הציור החופשי — אל המקום שבו צבע, תנועה ותחושה נפגשים ללא גבולות. עבודותיה מתאפיינות בסגנון אבסטרקטי עשיר, מלא חיים, צבעוניות ואנרגיה, לצד נגיעות עמוקות של זיכרון וגעגוע.</p>
+    <p class="at">ירושלים נוכחת ביצירתה כמוטיב חוזר — לא רק כנוף, אלא כתחושה: געגוע לילדות, לרגעים פשוטים, לאור המיוחד של העיר. במקביל, מסעותיה ברחבי העולם מעשירים את עולמה האמנותי — היא שואבת השראה מתרבויות שונות, מצבעים, מריחות וממפגשים אנושיים.</p>
+    <p class="at" style="font-family:'Playfair Display',serif;font-style:italic;font-size:14px;color:var(--text);opacity:0.75;">הציורים של ריקי הם הזמנה למסע — בין זיכרון להווה, בין מקום לדמיון, בין רגש לצבע.</p>
+    <div class="ap"><img class="api" id="aphoto" src="" alt="ריקי אלתר"><div><div class="apn">ריקי אלתר</div><div class="apt">ציירת | שמן ואקריליק<br>ישראל</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact rev" id="contact">
+  <h2>ציור תפס לכם את העין?</h2>
+  <p>שלחו לנו הודעה ואשמח לעזור 🎨</p>
+  <div style="display:flex;align-items:flex-start;justify-content:center;gap:48px;flex-wrap:wrap;">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:6px;">
+      <span style="font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);">אורנה כהנא</span>
+      <a href="tel:+972526470624" style="font-family:'Playfair Display',serif;font-size:18px;font-style:italic;color:var(--text);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:3px;transition:color .2s;">052-647-0624</a>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:6px;">
+      <span style="font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);">ריקי אלתר</span>
+      <a href="tel:+972525000308" style="font-family:'Playfair Display',serif;font-size:18px;font-style:italic;color:var(--text);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:3px;transition:color .2s;">052-500-0308</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 ריקי אלתר. כל הזכויות שמורות.</span>
+</footer>
+
+<div class="lb" id="lb" onclick="cl()">
+  <div class="lbi" onclick="event.stopPropagation()">
+    <button class="lbx" onclick="cl()">×</button>
+    <button class="lbn lbp" onclick="ln(-1)">‹</button>
+    <button class="lbn lbnt" onclick="ln(1)">›</button>
+    <img id="lbimg" src="" alt=""><p class="lbc" id="lbcap"></p>
+  </div>
+</div>
+
+<script>
+const I={p1:"images/img_01.jpg",p2:"images/img_02.jpg",p3:"images/img_03.jpg",p4:"images/img_04.jpg",p5:"images/img_05.jpg",p6:"images/img_06.jpg",n1:"images/img_07.jpg",n2:"images/img_08.jpg",n3:"images/img_09.jpg",n4:"images/img_10.jpg",n5:"images/img_11.jpg",artist:"images/img_12.jpg",hero:"images/img_13.jpg",s1:"images/img_14.jpg",s2:"images/img_15.jpg",s3:"images/img_16.jpg",s4:"images/img_17.jpg",s5:"images/img_18.jpg",e1:"images/img_19.jpg",e2:"images/img_20.jpg",e3:"images/img_21.jpg",e4:"images/img_22.jpg",f1:"images/img_23.jpg",f2:"images/img_24.jpg",nyc:"images/img_25.jpg"};
+document.getElementById('heroImg').src=I.hero;
+[['g2','p2'],['g3','p3'],['g5','p6'],['g6','n1'],['g7','n2'],['g8','n3'],['g9','n4'],['g10','n5'],['g11','p4']].forEach(([id,k])=>document.getElementById(id).src=I[k]);
+['s1','s2','s3','s4','s5'].forEach((k,i)=>document.getElementById('sl'+(i+1)).src=I[k]);
+const dotsEl=document.getElementById('gsDots');
+for(let i=0;i<5;i++){const d=document.createElement('button');d.className='gs-dot'+(i===0?' on':'');d.onclick=()=>{gsCur=i;updateDots();};dotsEl.appendChild(d);}
+let gsCur=0;
+function updateDots(){document.querySelectorAll('.gs-dot').forEach((d,i)=>d.classList.toggle('on',i===gsCur));}
+setInterval(()=>{gsCur=(gsCur+1)%5;updateDots();},6000);
+document.getElementById('ab1').src=I.n1;
+document.getElementById('ab2').src=I.p3;
+document.getElementById('aphoto').src=I.artist;
+document.getElementById('g18').src=I.nyc;
+document.getElementById('g12').src=I.e1;
+document.getElementById('g13').src=I.e2;
+document.getElementById('g14').src=I.e3;
+document.getElementById('g15').src=I.e4;
+document.getElementById('g16').src=I.f1;
+document.getElementById('g17').src=I.f2;
+const LP=[{src:I.p1,cap:"בית מקדש בזריחה"},{src:I.p2,cap:"קריעת ים סוף"},{src:I.p3,cap:"תפילה בכותל בזהב"},{src:I.p5,cap:"עיר בצבע"},{src:I.p6,cap:"חנוכיית מגדל דוד"},{src:I.n1,cap:"ונציה בלילה"},{src:I.n2,cap:"פרחים צבעוניים"},{src:I.n3,cap:"אישה מדליקה נרות שבת"},{src:I.n4,cap:"עיר משתקפת על המים"},{src:I.n5,cap:"ירושלים על החומות"},{src:I.p4,cap:"ציור בסלון הלקוחה"}];
+let lc=0;
+function ol(i){lc=i;document.getElementById('lbimg').src=LP[i].src;document.getElementById('lbcap').textContent=LP[i].cap;document.getElementById('lb').classList.add('open');document.body.style.overflow='hidden';}
+function ln(d){lc=(lc+d+LP.length)%LP.length;document.getElementById('lbimg').src=LP[lc].src;document.getElementById('lbcap').textContent=LP[lc].cap;}
+function cl(){document.getElementById('lb').classList.remove('open');document.body.style.overflow='';}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')cl();if(e.key==='ArrowLeft')ln(1);if(e.key==='ArrowRight')ln(-1);});
+const io=new IntersectionObserver(es=>{es.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('on'),i*60);});},{threshold:0.1});
+document.querySelectorAll('.rev').forEach(el=>io.observe(el));
+</script>
+
+<!-- DETAIL MODAL -->
+<div class="dm-overlay" id="dmOverlay" onclick="dmBg(event)">
+  <div class="dm-box">
+    <button class="dm-close" onclick="dmClose()">×</button>
+    <div class="dm-img"><img id="dmImg" src="" alt=""></div>
+    <div class="dm-body">
+      <div class="dm-title" id="dmTitle"></div>
+      <div class="dm-specs">
+        <div class="dm-spec"><span class="dm-spec-label">רוחב</span><span class="dm-spec-val" id="dmW"></span></div>
+        <div class="dm-spec"><span class="dm-spec-label">גובה</span><span class="dm-spec-val" id="dmH"></span></div>
+        <div class="dm-spec"><span class="dm-spec-label">טכניקה</span><span class="dm-spec-val">שמן / אקריליק</span></div>
+      </div>
+      <div class="dm-desc" id="dmDesc"></div>
+      <div class="dm-form-title">מעוניין/ת? ריקי תחזור אליכם 🎨</div>
+      <div class="dm-form" id="dmForm">
+        <input type="text" id="dmName" placeholder="שם מלא *">
+        <input type="tel" id="dmPhone" placeholder="מספר טלפון *">
+        <label class="dm-chk"><input type="checkbox" id="dmBuy" checked>אני מעוניין/ת לרכוש ציור זה</label>
+        <button class="dm-send" onclick="dmSend()">שלח הודעה לריקי ✉️</button>
+      </div>
+      <div class="dm-done" id="dmDone">
+        <p>תודה! ההודעה נשלחה 🎨</p>
+        <span>ריקי תחזור אליך בהקדם</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const PAINTINGS_DATA = {"p1": {"n": "בית מקדש בזריחה", "w": "150", "h": "100", "p": "₪650", "d": "בית המקדש בזריחה — אור זהוב מקיף את הנוף הקדוש. שמן על בד."}, "p2": {"n": "קריעת ים סוף", "w": "140", "h": "120", "p": "₪650", "d": "ציור דרמטי של קריעת ים סוף — גלים כחולים מתפרצים בעוצמה. שמן על בד."}, "p3": {"n": "תפילה בכותל בזהב", "w": "100", "h": "120", "p": "₪650", "d": "מתפללים בכותל המערבי — ציור מרשים עם עלי זהב אמיתיים. שמן על בד."}, "p6": {"n": "חנוכיית מגדל דוד", "w": "60", "h": "70", "p": "₪650", "d": "ציור מגדל דוד בסגנון ייחודי עם ניצוצות זהב וצבעים חגיגיים. שמן על בד."}, "n1": {"n": "ונציה בלילה", "w": "100", "h": "90", "p": "₪650", "d": "תעלות ונציה בלילה — אורות, צבעים ורפלקסיות מרהיבות על המים. שמן על בד."}, "n2": {"n": "פרחים צבעוניים", "w": "70", "h": "80", "p": "₪650", "d": "זר פרחים אבסטרקטי עשיר בסגול, ורוד וטורקיז. שמן על בד."}, "n3": {"n": "אישה מדליקה נרות שבת", "w": "100", "h": "100", "p": "₪650", "d": "ציור מרגש של אישה מדליקה נרות שבת — רגע של שקט וקדושה. שמן על בד."}, "n4": {"n": "עיר משתקפת על המים", "w": "90", "h": "70", "p": "₪650", "d": "ציור אבסטרקטי של עיר המשתקפת במים בצבעים עשירים. שמן על בד."}, "n5": {"n": "ירושלים על החומות", "w": "120", "h": "100", "p": "₪650", "d": "מגדל דוד וחומות ירושלים בצבעי זהב וכחול עמוק. שמן על בד."}, "p4": {"n": "ציור בבית הלקוחה", "w": "120", "h": "100", "p": "₪650", "d": "השראה לאיך הציור ייראה בביתך — יצירה בסביבה אמיתית."}, "e1": {"n": "בית מקדש בזהב", "w": "120", "h": "100", "p": "₪650", "d": "בית המקדש בזהב — המון מתפלל מול המקדש האגדי. שמן ועלי זהב."}, "e2": {"n": "מגדל דוד צבעוני שפכטל", "w": "120", "h": "100", "p": "₪650", "d": "מגדל דוד בטכניקת שפכטל — צבעי זהב, כחול ותפוז עשיר. שמן על בד."}, "e3": {"n": "בית מקדש בזריחה", "w": "150", "h": "100", "p": "₪650", "d": "בית המקדש בזריחה — אור זהוב ורוחני מקיף את הנוף הקדוש. שמן על בד."}, "e4": {"n": "פלמינגו באגם", "w": "80", "h": "120", "p": "₪650", "d": "שלושה פלמינגו אלגנטיים על רקע צבעוני ועשיר. שמן על בד."}, "f1": {"n": "בתי ירושלים פסטלי", "w": "60", "h": "70", "p": "₪650", "d": "בתי ירושלים בסגנון פסטלי — כיפות צבעוניות ועלי זהב. חלום ירושלמי."}, "f2": {"n": "אגם אבסטרקטי צבעוני", "w": "120", "h": "100", "p": "₪650", "d": "אגם אבסטרקטי בצבעים עזים — ורוד, כחול, טורקיז וזהב בתנועה."}, "nyc": {"n": "ניו יורק על המים", "w": "90", "h": "60", "p": "₪650", "d": "קו הרקיע של ניו יורק משתקף על המים — גשר ברוקלין AUTHENTIC. שמן על בד."}};
+const ORNA = '972526470624';
+const RIKI = '972525000308';
+let dmCur = {};
+
+const allKeys = ["p2","p3","p6","n1","n2","n3","n4","n5","p4","e1","e2","e3","e4","f1","f2","nyc"];
+
+function openDetail(i) {
+  const key = allKeys[i];
+  const p = PAINTINGS_DATA[key];
+  if(!p) return;
+  dmCur = {key, ...p};
+  // Get image from the card's img element directly
+  const cards = document.querySelectorAll('#grid .card');
+  const imgEl = cards[i] ? cards[i].querySelector('img') : null;
+  document.getElementById('dmImg').src = imgEl ? imgEl.src : '';
+  document.getElementById('dmTitle').textContent = p.n;
+  document.getElementById('dmW').textContent = p.w + ' ס"מ';
+  document.getElementById('dmH').textContent = p.h + ' ס"מ';
+  
+  document.getElementById('dmDesc').textContent = p.d;
+  document.getElementById('dmForm').style.display='flex';
+  document.getElementById('dmDone').style.display='none';
+  document.getElementById('dmName').value='';
+  document.getElementById('dmPhone').value='';
+  document.getElementById('dmBuy').checked=true;
+  document.getElementById('dmOverlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function dmClose() {
+  document.getElementById('dmOverlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+function dmBg(e) { if(e.target===document.getElementById('dmOverlay')) dmClose(); }
+function dmSend() {
+  const name = document.getElementById('dmName').value.trim();
+  const phone = document.getElementById('dmPhone').value.trim();
+  if(!name||!phone){alert('נא למלא שם ומספר טלפון');return;}
+  const buy = document.getElementById('dmBuy').checked;
+  const msg = `שלום ריקי! 🎨%0Aפנייה חדשה מהאתר:%0A%0Aשם: ${encodeURIComponent(name)}%0Aטלפון: ${encodeURIComponent(phone)}%0Aציור: ${encodeURIComponent(dmCur.n)}%0Aגודל: ${encodeURIComponent(dmCur.w)}×${encodeURIComponent(dmCur.h)} ס"מ%0Aסטטוס: ${buy?'✅ מעוניין/ת לרכוש':'ℹ️ שאלה כללית'}`;
+  window.open(`https://wa.me/${ORNA}?text=${msg}`,'_blank');
+  setTimeout(()=>window.open(`https://wa.me/${RIKI}?text=${msg}`,'_blank'),500);
+  document.getElementById('dmForm').style.display='none';
+  document.getElementById('dmDone').style.display='block';
+  setTimeout(dmClose,3000);
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')dmClose();});
+
+function toggleMenu(){
+  const m=document.getElementById('mobMenu');
+  const open=m.classList.toggle('open');
+  document.body.style.overflow=open?'hidden':'';
+}
+
+// Touch swipe for lightbox
+let lbTsX=0;
+document.getElementById('lb').addEventListener('touchstart',e=>{lbTsX=e.touches[0].clientX;},{passive:true});
+document.getElementById('lb').addEventListener('touchend',e=>{
+  const dx=e.changedTouches[0].clientX-lbTsX;
+  if(Math.abs(dx)>50)ln(dx<0?1:-1);
+},{passive:true});
+
+// Touch swipe for gallery carousel
+let gsTsX=0;
+const gsEl=document.querySelector('.gallery-show');
+gsEl.addEventListener('touchstart',e=>{gsTsX=e.touches[0].clientX;},{passive:true});
+gsEl.addEventListener('touchend',e=>{
+  const dx=e.changedTouches[0].clientX-gsTsX;
+  if(Math.abs(dx)>50){gsCur=(gsCur+(dx<0?1:-1)+5)%5;updateDots();}
+},{passive:true});
+</script>
+</body>
+</html>
